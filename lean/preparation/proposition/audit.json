@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The inner series has zero constant coefficient. Taking constant coefficients gives A'(0)=1, making A' a unit.",
+      "clause": "normalized-series",
+      "conclusion": "The source equation identifies the normalized series.",
+      "definitions": "Formal differentiation and substitution encode A'(x)=A(x/A'(x)).",
+      "dependencies": "Mathlib rational formal series and HannaEGFMachinery.integral_solution_exists_unique instantiated at (0, 1, true).",
+      "hypotheses": "The constant coefficient of A is one, as in NAME.",
+      "nonvacuity": "The pinned triangular recurrence constructs a unique normalized rational series, as independently checked in Lean.",
+      "quantifiers": "The hypothesis applies to each A in the universal quantifier over rational power series.",
+      "scope_and_credit": "OEIS A232696 NAME at the approved revision 11 gives the same equation and normalization that Hanna introduced in revision 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The offset begins at zero, and the example has a(3)=-1.",
+      "clause": "exponential-coefficients",
+      "conclusion": "The representation entails integrality for all indices and the rational embedding fixes each integer uniquely.",
+      "definitions": "The nth exponential coefficient is n! times the ordinary coefficient, with equality in the rationals after the integer cast.",
+      "dependencies": "Mathlib factorial and coefficient definitions. The equality with the fixed upstream eCoeff was checked by definitional reduction.",
+      "hypotheses": "A solves the normalized equation.",
+      "nonvacuity": "The triangular recurrence constructs the signed integral sequence for the existing normalized series.",
+      "quantifiers": "One integer sequence represents the coefficients at every natural index.",
+      "scope_and_credit": "OEIS A232696 NAME, OFFSET and EXAMPLE at revision 11 give the exponential convention and zero-based signed sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conclusion starts at n=4. Hanna's example displays a(3)=-1 and a(4)=2.",
+      "clause": "even-from-four",
+      "conclusion": "Each a(n) is even for n at least four.",
+      "definitions": "Integer divisibility by two expresses the congruence to zero.",
+      "dependencies": "HannaA232696Congruences.result at the pinned TrureTuring commit provides the first divisibility conclusion. The adaptation compiled against the production target.",
+      "hypotheses": "The integer sequence is the factorial-normalized coefficient sequence of A.",
+      "nonvacuity": "The normalized solution and its integer coefficient sequence exist.",
+      "quantifiers": "Every natural index n at or above four is included.",
+      "scope_and_credit": "First conjecture of OEIS A232696 revision 11. Hanna added it in revision 2 on November 28, 2013.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "416eed15e559cfce50992dd6b1676ce5606af1f366e5c10bd9e3d1c9dc2d1385",
+  "repository": "lean4human/L4H-20261208-093151-2460-HannaA232696ModTwo",
+  "reviewer_operation": "site-review-t5aYCRQUg0dfMX-vrkGRixUYpkj6P4qF1GZqKX1gmjo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first COMMENTS conjecture, together with NAME, OFFSET and EXAMPLE in OEIS A232696 revision 11, fixes the normalized reciprocal derivative equation, signed exponential coefficients, modulus two and inclusive cutoff four. The history credits Hanna with adding the conjecture in revision 2. Both frozen languages preserve these data. Independent Lean compilation against the production Target.lean checked that the source equation forces a formal unit, has a unique rational solution, and receives the factor-of-two conclusion at every required index from the pinned TrureTuring declaration. The other COMMENTS congruences have different moduli and cutoffs.",
+  "source_digest": "da98001748d98f8a22e3010b36c1e5dc7d377aee4191ca642b236e830e833f99",
+  "target_id": "proposition"
+}
