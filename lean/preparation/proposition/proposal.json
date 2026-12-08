@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A(0)=1,\\qquad A'(x)=A\\bigl(x/A'(x)\\bigr).",
+      "id": "normalized-series",
+      "lean_fragment": "constantCoeff A = 1 ∧\n    derivative (R := ℚ) A = subst (X * (derivative (R := ℚ) A)⁻¹) A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $a(n)=n!\\,[x^n]A(x)$ for the signed integer exponential coefficients at indices $n\\ge0$.",
+      "id": "exponential-coefficients",
+      "lean_fragment": "∃ a : ℕ → ℤ,\n      (∀ n : ℕ, (n.factorial : ℚ) * coeff n A = (a n : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n)\\equiv 0\\pmod{2}\\qquad\\text{for every }n\\ge4.",
+      "id": "even-from-four",
+      "lean_fragment": "(∀ n : ℕ, 4 ≤ n → (2 : ℤ) ∣ a n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-20951f129ee2ff5e16fad6998c52e70afb9ad5b9",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the exact normalized equation over rational formal power series and requires an integer coefficient sequence whose terms are even from index four.",
+      "credit": "Paul D. Hanna added this conjecture to OEIS A232696 in revision 2 on November 28, 2013. The reviewed source is revision 11, December 3, 2013. TrureTuring’s pinned HannaA232696Congruences.result gives a complete Lean proof of this congruence.",
+      "motivation": "Hanna’s first A232696 conjecture asks for uniform parity of the exponential coefficients of the reciprocal derivative-substitution equation.",
+      "statement": "Let $A(x)\\in\\mathbb Q[[x]]$ be the normalized rational formal power series satisfying\n$$\nA(0)=1,\\qquad A'(x)=A\\bigl(x/A'(x)\\bigr).\n$$\nWrite $a(n)=n!\\,[x^n]A(x)$ for the signed integer exponential coefficients at indices $n\\ge0$. Prove the first congruence conjectured by Hanna in OEIS A232696.\n$$\na(n)\\equiv 0\\pmod{2}\\qquad\\text{for every }n\\ge4.\n$$",
+      "title": "Paul D. Hanna’s OEIS A232696 congruence modulo 2"
+    },
+    "zh": {
+      "contribution": "Lean 目标在有理形式幂级数上表达正规化方程，并要求整数指数生成系数在所有不小于四的下标处为偶数。",
+      "credit": "Paul D. Hanna 于 2013 年 11 月 28 日在 OEIS A232696 第 2 版加入此猜想。审核所用的是 2013 年 12 月 3 日的第 11 版。固定版本的 TrureTuring 声明 HannaA232696Congruences.result 给出此同余的完整 Lean 证明。",
+      "motivation": "Hanna 在 A232696 的首条猜想询问倒数导数代入方程的指数生成系数是否从第四项下标起皆为偶数。",
+      "statement": "设 $A(x)\\in\\mathbb Q[[x]]$ 为满足下列条件的正规化有理系数形式幂级数。\n$$\nA(0)=1,\\qquad A'(x)=A\\bigl(x/A'(x)\\bigr).\n$$\n对 $n\\ge0$，令 $a(n)=n!\\,[x^n]A(x)$ 为可取正负的整数指数生成系数。证明 Hanna 在 OEIS A232696 中的第一条同余猜想。\n$$\na(n)\\equiv 0\\pmod{2}\\qquad\\text{对所有 }n\\ge4.\n$$",
+      "title": "Paul D. Hanna 的 OEIS A232696 模 2 同余猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-093151-2460-HannaA232696ModTwo",
+  "review_scope": {
+    "boundary_cases": "Indices zero through three are included in the coefficient representation. The example gives a(3)=-1, so the parity cutoff cannot be lowered to three.",
+    "correspondence": {
+      "conclusion": "One integer sequence represents all coefficients after multiplication by factorials, with divisibility by two at each n>=4.",
+      "correspondence": "The English and Chinese statements preserve the equation, coefficient convention and cutoff. Lean definitional equality identifies the frozen equation and coefficients with the pinned result.",
+      "definitions": "The rational formal series represents the signed sequence by a(n)=n![x^n]A(x), and the reciprocal is the inverse of the unit A'.",
+      "hypotheses": "A(0)=1 and A'(x)=A(x/A'(x)), with zero constant inner series. The equation implies A'(0)=1.",
+      "reviewer": "site-review-t5aYCRQUg0dfMX-vrkGRixUYpkj6P4qF1GZqKX1gmjo",
+      "scope": "The first congruence covers all indices from four. The same record separately states modulo four from ten, modulo eight from eighteen and a general-power clause for exponent greater than one.",
+      "source_statement": "OEIS A232696 revision 11, first COMMENTS conjecture, literally a(n) == 0 (mod 2) for n>=4. Revision history attributes its addition to Paul D. Hanna in revision 2."
+    },
+    "dependencies": "The frozen target imports Mathlib factorial and formal derivative. The proof uses HannaA232696Congruences.result at TrureTuring 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+    "domains": "Rational formal power series, natural indices starting at zero, and signed integer exponential coefficients.",
+    "nonvacuity": "Independent Lean compilation verifies existence and uniqueness using HannaEGFMachinery.integral_solution_exists_unique at (0, 1, true).",
+    "preparer": "site-publication-20951f129ee2ff5e16fad6998c52e70afb9ad5b9",
+    "reviewer": "site-review-t5aYCRQUg0dfMX-vrkGRixUYpkj6P4qF1GZqKX1gmjo",
+    "source_sha256": "da98001748d98f8a22e3010b36c1e5dc7d377aee4191ca642b236e830e833f99",
+    "target_digest": "f4405f4f397551a9753cf5ab9e1ebbda7bcf0788f45d649cb5b0478bf2e8cc96"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A232696/internal, revision #11 (December 3, 2013), first %C claim under “CONJECTURES.” The original reads “a(n) == 0 (mod 2) for n>=4.” %N gives the equation and normalization. %O starts at 0, and %A credits Paul D. Hanna on November 28, 2013.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A232696. The TrureTuring Lean theorem HannaA232696Congruences.result proves all-index integrality and supplies the claimed congruence modulo 2 as its first divisibility conclusion.",
+    "revision": "20951f129ee2ff5e16fad6998c52e70afb9ad5b9",
+    "sha256": "da98001748d98f8a22e3010b36c1e5dc7d377aee4191ca642b236e830e833f99"
+  },
+  "source_digest": "da98001748d98f8a22e3010b36c1e5dc7d377aee4191ca642b236e830e833f99",
+  "sources": {
+    "README.md": {
+      "sha256": "da98001748d98f8a22e3010b36c1e5dc7d377aee4191ca642b236e830e833f99"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Factorial.Basic\nimport Mathlib.RingTheory.PowerSeries.Derivative\n\nopen PowerSeries\n\n/-- Hanna's normalized equation in rational formal power series. -/\ndef hannaA232696IsSolution (A : PowerSeries ℚ) : Prop :=\n  constantCoeff A = 1 ∧\n    derivative (R := ℚ) A = subst (X * (derivative (R := ℚ) A)⁻¹) A\n\n/-- The first congruence in the COMMENTS of OEIS A232696. -/\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℚ, hannaA232696IsSolution A →\n    ∃ a : ℕ → ℤ,\n      (∀ n : ℕ, (n.factorial : ℚ) * coeff n A = (a n : ℚ)) ∧\n      (∀ n : ℕ, 4 ≤ n → (2 : ℤ) ∣ a n)\n",
+    "state": "preparing",
+    "target_digest": "f4405f4f397551a9753cf5ab9e1ebbda7bcf0788f45d649cb5b0478bf2e8cc96"
+  },
+  "target_id": "proposition"
+}

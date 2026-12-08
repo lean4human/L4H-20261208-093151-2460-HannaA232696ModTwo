@@ -24,6 +24,30 @@
           "value": "该猜想给出非线性导数代入方程所定义的指数生成系数的一致奇偶规律。原文展开式给出 $a(3)=-1$，因此下界 $4$ 是精确的。"
         }
       },
+      "review": {
+        "boundary_cases": "Indices zero through three are included in the coefficient representation. The example gives a(3)=-1, so the parity cutoff cannot be lowered to three.",
+        "correspondence": {
+          "conclusion": "One integer sequence represents all coefficients after multiplication by factorials, with divisibility by two at each n>=4.",
+          "correspondence": "The English and Chinese statements preserve the equation, coefficient convention and cutoff. Lean definitional equality identifies the frozen equation and coefficients with the pinned result.",
+          "definitions": "The rational formal series represents the signed sequence by a(n)=n![x^n]A(x), and the reciprocal is the inverse of the unit A'.",
+          "hypotheses": "A(0)=1 and A'(x)=A(x/A'(x)), with zero constant inner series. The equation implies A'(0)=1.",
+          "reviewer": "site-review-t5aYCRQUg0dfMX-vrkGRixUYpkj6P4qF1GZqKX1gmjo",
+          "scope": "The first congruence covers all indices from four. The same record separately states modulo four from ten, modulo eight from eighteen and a general-power clause for exponent greater than one.",
+          "source_statement": "OEIS A232696 revision 11, first COMMENTS conjecture, literally a(n) == 0 (mod 2) for n>=4. Revision history attributes its addition to Paul D. Hanna in revision 2."
+        },
+        "dependencies": "The frozen target imports Mathlib factorial and formal derivative. The proof uses HannaA232696Congruences.result at TrureTuring 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+        "domains": "Rational formal power series, natural indices starting at zero, and signed integer exponential coefficients.",
+        "evidence": {
+          "audit_sha256": "2fb1b6d1c6945be08938e93c295c3e46d5831b65d1f27b97fbb61791272faeec",
+          "owner_pull_request": 1,
+          "proposal_sha256": "416eed15e559cfce50992dd6b1676ce5606af1f366e5c10bd9e3d1c9dc2d1385"
+        },
+        "nonvacuity": "Independent Lean compilation verifies existence and uniqueness using HannaEGFMachinery.integral_solution_exists_unique at (0, 1, true).",
+        "preparer": "site-publication-20951f129ee2ff5e16fad6998c52e70afb9ad5b9",
+        "reviewer": "site-review-t5aYCRQUg0dfMX-vrkGRixUYpkj6P4qF1GZqKX1gmjo",
+        "source_sha256": "da98001748d98f8a22e3010b36c1e5dc7d377aee4191ca642b236e830e833f99",
+        "target_digest": "f4405f4f397551a9753cf5ab9e1ebbda7bcf0788f45d649cb5b0478bf2e8cc96"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "20951f129ee2ff5e16fad6998c52e70afb9ad5b9",
         "sha256": "da98001748d98f8a22e3010b36c1e5dc7d377aee4191ca642b236e830e833f99"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f4405f4f397551a9753cf5ab9e1ebbda7bcf0788f45d649cb5b0478bf2e8cc96"
     }
   }
